@@ -1,60 +1,58 @@
-import java.util.ArrayList;
-
 class Solution {
     public int reversePairs(int[] nums) {
-        if (nums == null || nums.length == 0) return 0;
         return mergeSort(nums, 0, nums.length - 1);
     }
 
-    private void merge(int[] nums, int low, int mid, int high) {
-        ArrayList<Integer> list = new ArrayList<>();
-        int left = low;
-        int right = mid + 1;
+    private int mergeSort(int[] nums, int low, int high) {
+        if (low >= high) return 0;
 
-        while (left <= mid && right <= high) {
-            if (nums[left] <= nums[right]) {
-                list.add(nums[left]);
-                left++;
+        int mid = low + (high - low) / 2;
+
+        int count = 0;
+
+        count += mergeSort(nums, low, mid);
+        count += mergeSort(nums, mid + 1, high);
+        count += countPairs(nums, low, mid, high);
+        merge(nums, low, mid, high);
+
+        return count;
+    }
+
+    private int countPairs(int[] nums, int low, int mid, int high) {
+        int count = 0;
+        int j = mid + 1;
+
+        for (int i = low; i <= mid; i++) {
+            while (j <= high && (long) nums[i] > 2L * nums[j]) {
+                j++;
+            }
+
+            count += j - (mid + 1);
+        }
+
+        return count;
+    }
+
+    private void merge(int[] nums, int low, int mid, int high) {
+        int[] temp = new int[high - low + 1];
+
+        int i = low;
+        int j = mid + 1;
+        int k = 0;
+
+        while (i <= mid && j <= high) {
+            if (nums[i] <= nums[j]) {
+                temp[k++] = nums[i++];
             } else {
-                list.add(nums[right]);
-                right++;
+                temp[k++] = nums[j++];
             }
         }
 
-        while (left <= mid) {
-            list.add(nums[left]);
-            left++;
-        }
-        
-        while (right <= high) {
-            list.add(nums[right]);
-            right++;
-        }
+        while (i <= mid) temp[k++] = nums[i++];
+        while (j <= high) temp[k++] = nums[j++];
 
-        for (int i = low; i <= high; i++) {
-            nums[i] = list.get(i - low);
+        for (int p = 0; p < temp.length; p++) {
+            nums[low + p] = temp[p];
         }
-    }
-
-    private int mergeSort(int[] arr, int low, int high) {
-        int count = 0;
-        if (low < high) {
-            int mid = (low + high) / 2;
-            count += mergeSort(arr, low, mid);
-            count += mergeSort(arr, mid + 1, high);
-            count += countPairs(arr, low, mid, high);
-            merge(arr, low, mid, high);
-        }
-        return count;
-    }
-
-    private int countPairs(int[] arr, int low, int mid, int high) {
-        int right = mid + 1;
-        int count = 0;
-        for (int i = low; i <= mid; i++) {
-            while (right <= high && arr[i] > (long) 2 * arr[right]) right++;
-            count += (right - (mid + 1));
-        }
-        return count;
     }
 }
