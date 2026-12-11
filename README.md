@@ -2326,4 +2326,8 @@ Youtube leetcode videos code present here
 |  |
 | ------- |
 | [0300-longest-increasing-subsequence](https://github.com/RiyaHablani/DataStructuresAndAlorithms/tree/master/0300-longest-increasing-subsequence) |
+## Treap
+|  |
+| ------- |
+| [0493-reverse-pairs](https://github.com/RiyaHablani/DataStructuresAndAlorithms/tree/master/0493-reverse-pairs) |
 <!---LeetCode Topics End-->
