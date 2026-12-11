@@ -1,9 +1,9 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        int candidate1=0;
-        int candidate2=0;
         int count1=0;
         int count2=0;
+        int candidate1=0;
+        int candidate2=0;
         for(int i=0;i<nums.length;i++){
             if(nums[i]==candidate1){
                 count1++;
@@ -20,19 +20,17 @@ class Solution {
                 count2--;
             }
         }
-        count1 = 0;
-        count2 = 0;
-
-        for (int num : nums) {
-            if (num == candidate1) count1++;
-            else if (num == candidate2) count2++;
+        count1=0;
+        count2=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]==candidate1) count1++;
+            else if(nums[i]==candidate2) count2++;
         }
         List<Integer> list=new ArrayList<>();
-        int n=nums.length;
-        if(count1>n/3){
+        if(count1>nums.length/3){
             list.add(candidate1);
         }
-        if(count2>n/3){
+        if(count2>nums.length/3){
             list.add(candidate2);
         }
         return list;
