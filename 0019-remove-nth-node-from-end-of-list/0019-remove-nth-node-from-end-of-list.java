@@ -23,9 +23,7 @@ class Solution {
         for(int i=1;i<size-n;i++){
             curr=curr.next;
         }
-        if(curr.next!=null){
-            curr.next=curr.next.next;
-        }
+        curr.next = curr.next.next;
         return head;
     }
 }
