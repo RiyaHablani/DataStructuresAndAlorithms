@@ -5,16 +5,16 @@ class Solution {
             set.add(nums[i]);
         }
         int maxLen=0;
-        for(Integer element:set){
-            int prev=element-1;
+        for (int ele : set) {
+            int prev = ele - 1; 
             if(!set.contains(prev)){
                 int len=1;
-                int nextEle=element+1;
-                while(set.contains(nextEle)){
+                int next=ele+1;
+                while(set.contains(next)){
                     len++;
-                    nextEle++;
+                    next++;
                 }
-                maxLen=Math.max(len,maxLen);
+                maxLen=Math.max(maxLen,len);
             }
         }
         return maxLen;
