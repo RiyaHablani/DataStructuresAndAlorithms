@@ -12,10 +12,10 @@ class Solution {
      public ListNode mergeKLists(ListNode[] lists) {
         PriorityQueue<ListNode> q = new PriorityQueue<ListNode>((a,b) -> a.val - b.val);
         // only head pointer of all lists are added
-        for(ListNode l : lists){
-            if(l!=null){
-                q.add(l);
-            }        
+        for (ListNode listHead : lists) {
+            if (listHead != null) {
+                q.add(listHead);
+            }
         }
         ListNode head = new ListNode(-1);
         ListNode point = head;
